@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Banking| Hilton Bank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --brand: #6d6c6c;
+      --brand-dark: #575555;
+      --accent: #004080;
+      --card-bg: rgba(255,255,255,0.96);
+      --max-w: 1100px;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: url("images/image2.jpg") center/cover no-repeat fixed;
+    }
+
+    header {
+      background: var(--brand);
+      color: #fff;
+      text-align: center;
+      padding: 14px 18px;
+      width: 90%;
+      max-width: 900px;
+      margin: 26px auto 12px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    header h1 { margin: 0 0 6px 0; }
+    header p { margin: 0; font-size: 16px; }
+
+    .main {
+      max-width: var(--max-w);
+      width: 90%;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: start;
+      flex: 1;
+      box-sizing: border-box;
+      padding-bottom: 60px;
+    }
+
+    .sidebar {
+      background: var(--card-bg);
+      padding: 14px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      height: fit-content;
+    }
+
+    .sidebar button {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      color: black;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .sidebar button:hover {
+      background: rgb(61, 60, 60);
+      color: #fff;
+    }
+
+    .content {
+      background: var(--card-bg);
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      color: #333;
+    }
+
+    h2 { margin-top: 0; color: #333; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: 1px solid #dcdcdc;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    button:hover { background: #0066cc; }
+
+    .success-msg {
+      background: #d4edda;
+      color: #155724;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border: 1px solid #c3e6cb;
+    }
+
+    .error-msg {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border: 1px solid #f5c6cb;
+    }
+
+    .info-box {
+      background: #fff6ea;
+      border-left: 4px solid #f0a500;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    /* Fixed back button bottom-left */
+    .back {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 60;
+    }
+
+    .back a {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .back a:hover { background: var(--brand-dark); }
+
+    footer {
+      margin-top: auto;
+      background: var(--brand);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .main { grid-template-columns: 1fr; padding-bottom: 120px; }
+      .sidebar { order: 2; }
+      .content { order: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Digital Banking</h1>
+    <p>Manage your cards, transactions, and resolve common banking issues.</p>
+  </header>
+
+  <div class="main">
+    <nav class="sidebar">
+      <button onclick="showResetPin()">Reset PIN</button>
+      <button onclick="showLostCard()">Report Lost Card</button>
+      <button onclick="showFailedTransaction()">Failed Transactions</button>
+      <button onclick="showATMIssue()">ATM Issues</button>
+      <button onclick="showFixLogin()">Fix Login Issues</button>
+      <button onclick="showOnlineBanking()">Online Banking Help</button>
+      <button onclick="showMobileApp()">Mobile App Support</button>
+    </nav>
+
+    <main class="content" id="content">
+      <h2>Welcome</h2>
+      <p>Use the menu on the left to manage your cards, transactions, and resolve common banking issues.</p>
+    </main>
+  </div>
+
+  <div class="back"><a href="complain.html">← Back</a></div>
+
+  <script>
+    function showResetPin() {
+      document.getElementById("content").innerHTML = `
+        <h2>Reset Your PIN</h2>
+        <div class="info-box">
+          <strong>Secure PIN Reset:</strong> Your PIN is sent securely to your registered mobile number and email.
+        </div>
+        <form id="resetPinForm">
+          <label>Card Number (Last 4 Digits)</label>
+          <input type="text" name="cardLast4" placeholder="e.g., 1234" maxlength="4" required>
+
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <label>Mobile Number</label>
+          <input type="tel" name="phone" required>
+
+          <label>Verification Code (Check your email/SMS)</label>
+          <input type="text" name="verificationCode" placeholder="6-digit code" maxlength="6" required>
+
+          <label>New PIN (4 digits)</label>
+          <input type="password" name="newPin" placeholder="Enter new PIN" maxlength="4" required>
+
+          <label>Confirm PIN</label>
+          <input type="password" name="confirmPin" placeholder="Confirm PIN" maxlength="4" required>
+
+          <button type="submit">Reset PIN</button>
+        </form>
+        <div id="resetPinMsg"></div>
+      `;
+
+      document.getElementById("resetPinForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const newPin = document.querySelector('input[name="newPin"]').value;
+        const confirmPin = document.querySelector('input[name="confirmPin"]').value;
+
+        if (newPin !== confirmPin) {
+          document.getElementById("resetPinMsg").innerHTML = '<div class="error-msg">PINs do not match. Please try again.</div>';
+          return;
+        }
+
+        if (newPin.length !== 4 || isNaN(newPin)) {
+          document.getElementById("resetPinMsg").innerHTML = '<div class="error-msg">PIN must be exactly 4 digits.</div>';
+          return;
+        }
+
+        document.getElementById("resetPinMsg").innerHTML = '<div class="success-msg">✓ Your PIN has been successfully reset. You can now use your card with the new PIN.</div>';
+        this.reset();
+      });
+    }
+
+    function showLostCard() {
+      document.getElementById("content").innerHTML = `
+        <h2>Report Lost or Stolen Card</h2>
+        <div class="info-box">
+          <strong>Act Fast:</strong> Your card will be blocked immediately after submission.
+        </div>
+        <form id="lostCardForm">
+          <label>Card Number (Last 4 Digits)</label>
+          <input type="text" name="cardLast4" placeholder="e.g., 1234" maxlength="4" required>
+
+          <label>Card Type</label>
+          <select name="cardType" required>
+            <option value="">Select Card Type</option>
+            <option value="debit">Debit Card</option>
+            <option value="credit">Credit Card</option>
+          </select>
+
+          <label>When Did You Lose/Notice the Card Missing?</label>
+          <input type="datetime-local" name="lostDate" required>
+
+          <label>Where Did You Lose It?</label>
+          <input type="text" name="location" placeholder="e.g., Shopping Mall, ATM" required>
+
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <label>Phone Number</label>
+          <input type="tel" name="phone" required>
+
+          <button type="submit">Block Card & Report</button>
+        </form>
+        <div id="lostCardMsg"></div>
+      `;
+
+      document.getElementById("lostCardForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("lostCardMsg").innerHTML = '<div class="success-msg">✓ Your card has been blocked. A new card will be issued and delivered to your address within 5-7 business days. Reference: #' + Math.floor(Math.random() * 1000000) + '</div>';
+        this.reset();
+      });
+    }
+
+    function showFailedTransaction() {
+      document.getElementById("content").innerHTML = `
+        <h2>Report Failed Transaction</h2>
+        <div class="info-box">
+          <strong>Important:</strong> Provide transaction details to help us investigate quickly.
+        </div>
+        <form id="failedTxnForm">
+          <label>Transaction Date</label>
+          <input type="date" name="txnDate" required>
+
+          <label>Amount</label>
+          <input type="number" name="amount" placeholder="e.g., 5000" step="0.01" required>
+
+          <label>Merchant/Recipient Name</label>
+          <input type="text" name="merchant" required>
+
+          <label>Transaction Type</label>
+          <select name="txnType" required>
+            <option value="">Select Type</option>
+            <option value="card">Card Payment</option>
+            <option value="transfer">Bank Transfer</option>
+            <option value="atm">ATM Withdrawal</option>
+            <option value="online">Online Purchase</option>
+          </select>
+
+          <label>Reference/Transaction Number (if available)</label>
+          <input type="text" name="refNumber" placeholder="Optional">
+
+          <label>Description of Issue</label>
+          <textarea name="description" rows="4" placeholder="Describe what happened (e.g., money deducted but not credited)" required></textarea>
+
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <button type="submit">Report Transaction</button>
+        </form>
+        <div id="failedTxnMsg"></div>
+      `;
+
+      document.getElementById("failedTxnForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const refNum = 'TXN' + Math.floor(Math.random() * 1000000);
+        document.getElementById("failedTxnMsg").innerHTML = '<div class="success-msg">✓ Your claim has been logged. Reference: ' + refNum + '. We will investigate and contact you within 3-5 business days.</div>';
+        this.reset();
+      });
+    }
+
+    function showATMIssue() {
+      document.getElementById("content").innerHTML = `
+        <h2>Report ATM Issue</h2>
+        <div class="info-box">
+          <strong>ATM Problems:</strong> Card stuck, cash not dispensed, or other technical issues.
+        </div>
+        <form id="atmIssueForm">
+          <label>ATM Location</label>
+          <input type="text" name="atmLocation" placeholder="e.g., Main Street Branch" required>
+
+          <label>Card Number (Last 4 Digits)</label>
+          <input type="text" name="cardLast4" placeholder="e.g., 1234" maxlength="4" required>
+
+          <label>Date & Time of Issue</label>
+          <input type="datetime-local" name="issueDateTime" required>
+
+          <label>Issue Type</label>
+          <select name="issueType" required>
+            <option value="">Select Issue</option>
+            <option value="cardStuck">Card Stuck in ATM</option>
+            <option value="noCash">Cash Not Dispensed</option>
+            <option value="wrongAmount">Wrong Amount Dispensed</option>
+            <option value="machine">Machine Not Working</option>
+            <option value="other">Other Issue</option>
+          </select>
+
+          <label>Amount Involved (if applicable)</label>
+          <input type="number" name="amount" placeholder="e.g., 10000" step="0.01">
+
+          <label>Description</label>
+          <textarea name="description" rows="4" placeholder="Describe the issue in detail" required></textarea>
+
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <button type="submit">Report ATM Issue</button>
+        </form>
+        <div id="atmIssueMsg"></div>
+      `;
+
+      document.getElementById("atmIssueForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("atmIssueMsg").innerHTML = '<div class="success-msg">✓ Your ATM issue has been reported. Our technical team has been notified and will respond within 24 hours.</div>';
+        this.reset();
+      });
+    }
+
+    function showFixLogin() {
+      document.getElementById("content").innerHTML = `
+        <h2>Fix Login Issues</h2>
+        <div class="info-box">
+          <strong>Troubleshooting:</strong> Follow these steps to resolve common login problems.
+        </div>
+        <h3>Common Issues & Solutions:</h3>
+        <ul style="line-height: 1.8; color: #333;">
+          <li><strong>Forgot Username/Email:</strong> Use "Forgot Username" on the login page or contact support.</li>
+          <li><strong>Forgot Password:</strong> Click "Forgot Password" and follow the email verification process.</li>
+          <li><strong>Account Locked:</strong> After 3 failed attempts, your account locks for 24 hours. Wait or contact support.</li>
+          <li><strong>Two-Factor Authentication (2FA) Issues:</strong> Ensure your phone number is up to date. Resend OTP if needed.</li>
+          <li><strong>Browser Issues:</strong> Try a different browser (Chrome, Firefox, Safari), clear cache & cookies.</li>
+          <li><strong>Mobile App Won't Load:</strong> Update to the latest version, force-close the app, or reinstall.</li>
+        </ul>
+
+        <h3>Still Having Issues?</h3>
+        <form id="loginIssueForm">
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <label>Describe Your Issue</label>
+          <textarea name="description" rows="4" placeholder="Describe what happens when you try to log in" required></textarea>
+
+          <label>Device Type</label>
+          <select name="deviceType" required>
+            <option value="">Select Device</option>
+            <option value="desktop">Desktop/Laptop</option>
+            <option value="mobile">Mobile Phone</option>
+            <option value="tablet">Tablet</option>
+          </select>
+
+          <button type="submit">Submit for Support</button>
+        </form>
+        <div id="loginIssueMsg"></div>
+      `;
+
+      document.getElementById("loginIssueForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("loginIssueMsg").innerHTML = '<div class="success-msg">✓ Your login issue has been reported. Our support team will contact you within 2 hours.</div>';
+        this.reset();
+      });
+    }
+
+    function showOnlineBanking() {
+      document.getElementById("content").innerHTML = `
+        <h2>Online Banking Help</h2>
+        <div class="info-box">
+          <strong>Getting Started:</strong> Tips and guides for using our online banking platform.
+        </div>
+        <h3>Frequently Asked Questions:</h3>
+        <ul style="line-height: 1.8; color: #333;">
+          <li><strong>How to Register:</strong> Visit the website, click "Sign Up", provide your account number, email, and phone.</li>
+          <li><strong>How to Add a Payee:</strong> Go to Transfers → Manage Payees → Add New → Enter recipient details.</li>
+          <li><strong>How to Set Up Bill Pay:</strong> Payments → Bill Pay → Select Payee → Enter amount & date → Confirm.</li>
+          <li><strong>How to Download Statements:</strong> My Accounts → Select Account → Statements → Choose date range → Download PDF.</li>
+          <li><strong>How to Set Up Alerts:</strong> Settings → Notifications → Enable Transaction/Balance Alerts.</li>
+          <li><strong>Security Features:</strong> Enable biometric login, use strong passwords, and never share OTPs.</li>
+        </ul>
+
+        <h3>Need More Help?</h3>
+        <form id="onlineBankingForm">
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <label>Topic</label>
+          <select name="topic" required>
+            <option value="">Select Topic</option>
+            <option value="registration">Registration Help</option>
+            <option value="transfers">Transfers & Payments</option>
+            <option value="statements">Statements & Reports</option>
+            <option value="alerts">Notifications & Alerts</option>
+            <option value="security">Security Settings</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label>Your Question</label>
+          <textarea name="question" rows="4" placeholder="Describe what you need help with" required></textarea>
+
+          <button type="submit">Get Support</button>
+        </form>
+        <div id="onlineBankingMsg"></div>
+      `;
+
+      document.getElementById("onlineBankingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("onlineBankingMsg").innerHTML = '<div class="success-msg">✓ Your request has been received. A support specialist will assist you shortly.</div>';
+        this.reset();
+      });
+    }
+
+    function showMobileApp() {
+      document.getElementById("content").innerHTML = `
+        <h2>Mobile App Support</h2>
+        <div class="info-box">
+          <strong>App Features:</strong> Download our secure mobile app to bank on the go.
+        </div>
+        <h3>App Troubleshooting:</h3>
+        <ul style="line-height: 1.8; color: #333;">
+          <li><strong>App Won't Install:</strong> Ensure you have enough storage. Try downloading from official App Store/Play Store only.</li>
+          <li><strong>App Crashes:</strong> Update to the latest version. Force-close the app and restart your phone.</li>
+          <li><strong>Login Issues in App:</strong> Clear app cache (Settings → Apps → Hilton Bank → Clear Cache). Reinstall if needed.</li>
+          <li><strong>Biometric Login Not Working:</strong> Go to Settings → Biometric → Re-register your fingerprint/face.</li>
+          <li><strong>Notifications Not Coming:</strong> Enable notifications in app settings and phone settings. Check Do Not Disturb mode.</li>
+          <li><strong>Transfer Limits:</strong> Mobile app daily limit is $5,000. Desktop online banking has higher limits.</li>
+        </ul>
+
+        <h3>Still Need Assistance?</h3>
+        <form id="mobileAppForm">
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+
+          <label>Phone Operating System</label>
+          <select name="os" required>
+            <option value="">Select OS</option>
+            <option value="ios">iOS (iPhone)</option>
+            <option value="android">Android</option>
+          </select>
+
+          <label>App Issue</label>
+          <select name="issue" required>
+            <option value="">Select Issue</option>
+            <option value="installation">Installation Problem</option>
+            <option value="crash">App Crashing</option>
+            <option value="login">Login Not Working</option>
+            <option value="notification">Missing Notifications</option>
+            <option value="feature">Feature Not Working</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label>Details</label>
+          <textarea name="details" rows="4" placeholder="Provide as much detail as possible" required></textarea>
+
+          <button type="submit">Get App Support</button>
+        </form>
+        <div id="mobileAppMsg"></div>
+      `;
+
+      document.getElementById("mobileAppForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("mobileAppMsg").innerHTML = '<div class="success-msg">✓ Your app support request has been submitted. You will receive a response via email within 24 hours.</div>';
+        this.reset();
+      });
+    }
+  </script>
+
+  <footer>© 2026 Hilton Bank || All rights reserved.</footer>
+
+</body>
+</html>

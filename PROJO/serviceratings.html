@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Ratings</title>
+
+<link rel="stylesheet" href="service.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Service Rating Form</h2>
+
+    <label>Service Name:</label>
+    <input type="text" id="serviceName" placeholder="Enter service name">
+
+    <label>Rating:</label>
+    <select id="rating">
+        <option value="⭐">⭐</option>
+        <option value="⭐⭐">⭐⭐</option>
+        <option value="⭐⭐⭐">⭐⭐⭐</option>
+        <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+        <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <label>Comment:</label>
+    <textarea id="comment" placeholder="Write feedback"></textarea>
+
+    <button onclick="submitRating()">Submit Rating</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function submitRating() {
+    let name = document.getElementById("serviceName").value;
+    let rating = document.getElementById("rating").value;
+    let comment = document.getElementById("comment").value;
+
+    document.getElementById("output").innerHTML =
+        "<strong>Service:</strong> " + name + "<br>" +
+        "<strong>Rating:</strong> " + rating + "<br>" +
+        "<strong>Comment:</strong> " + comment;
+}
+</script>
+
+</body>
+</html>

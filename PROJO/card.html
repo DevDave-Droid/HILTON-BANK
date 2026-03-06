@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cards & Transactions</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: url(images/image2.jpg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-size: cover;
+}
+
+.card {
+            height: 90%;
+             width: 90%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #2d2d2d;
+}
+
+.option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.option:hover {
+    background: rgb(61,60,60);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.form-section {
+    display: none;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: black;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: rgb(61, 60, 60);
+}
+
+.back-btn {
+    background: #888;
+    margin-top: 10px;
+}
+
+.success-message {
+    text-align: center;
+    color: grey;
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Main Menu -->
+    <div id="menu">
+        <h1>Cards & Transactions</h1>
+
+        <div class="option" onclick="openForm('lost')">
+            Report Lost Card <span>💳</span>
+        </div>
+
+        <div class="option" onclick="openForm('failed')">
+            Failed Transactions <span>❌</span>
+        </div>
+
+        <div class="option" onclick="openForm('atm')">
+            ATM Issues <span>🏧</span>
+        </div>
+
+        <div class="option" onclick="openForm('payment')">
+            Payment Concerns <span>⚠️</span>
+        </div>
+    </div>
+
+    <!-- Forms -->
+
+    <div id="lost" class="form-section">
+        <h1>Report Lost Card</h1>
+        <textarea placeholder="Please describe when and where you lost your card..."></textarea>
+        <button onclick="submitForm()">Submit Report</button>
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <div class="success-message"></div>
+    </div>
+
+    <div id="failed" class="form-section">
+        <h1>Failed Transaction</h1>
+        <textarea placeholder="Describe the failed transaction (date, amount, location)..."></textarea>
+        <button onclick="submitForm()">Submit</button>
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <div class="success-message"></div>
+    </div>
+
+    <div id="atm" class="form-section">
+        <h1>ATM Issue</h1>
+        <textarea placeholder="Describe the ATM issue (location, error shown)..."></textarea>
+        <button onclick="submitForm()">Submit</button>
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <div class="success-message"></div>
+    </div>
+
+    <div id="payment" class="form-section">
+        <h1>Payment Concern</h1>
+        <textarea placeholder="Describe your payment concern..."></textarea>
+        <button onclick="submitForm()">Submit</button>
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <div class="success-message"></div>
+    </div>
+
+</div>
+
+<script>
+function openForm(id) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById(id).style.display = "block";
+}
+
+function goBack() {
+    document.querySelectorAll(".form-section").forEach(section => {
+        section.style.display = "none";
+        section.querySelector(".success-message").innerText = "";
+        section.querySelector("textarea").value = "";
+    });
+    document.getElementById("menu").style.display = "block";
+}
+
+function submitForm() {
+    const section = event.target.parentElement;
+    const textarea = section.querySelector("textarea");
+    const messageBox = section.querySelector(".success-message");
+
+    if (textarea.value.trim() === "") {
+        alert("Please enter a message before submitting.");
+        return;
+    }
+
+    messageBox.innerText = "Your request has been submitted successfully!";
+}
+</script>
+
+</body>
+</html>
